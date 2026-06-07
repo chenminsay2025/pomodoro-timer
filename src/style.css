@@ -1,0 +1,387 @@
+/* ================================================================
+   CSS Custom Properties (Design Tokens)
+   ================================================================ */
+:root {
+  --color-accent: #ff6b6b;
+  --color-accent-glow: rgba(255, 107, 107, 0.35);
+  --color-work: #ff6b6b;
+  --color-short-break: #51cf66;
+  --color-long-break: #339af0;
+
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-card: rgba(26, 26, 46, 0.6);
+  --ring-bg: rgba(255, 255, 255, 0.08);
+
+  --text-primary: #ececec;
+  --text-secondary: #9098a5;
+  --text-muted: #5a6270;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+  --shadow-btn: 0 4px 15px var(--color-accent-glow);
+
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================================================================
+   Reset & Base
+   ================================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+               "PingFang SC", sans-serif;
+  background: transparent;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  /* 圆角窗口外层 */
+}
+
+/* ================================================================
+   Custom Titlebar
+   ================================================================ */
+#titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 8px 0 16px;
+  background: var(--bg-secondary);
+  border-radius: 12px 12px 0 0;
+  flex-shrink: 0;
+}
+
+.titlebar-drag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: drag;
+  app-region: drag;
+  flex: 1;
+  height: 100%;
+}
+
+.titlebar-icon {
+  font-size: 15px;
+}
+
+.titlebar-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.titlebar-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.titlebar-btn {
+  width: 34px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.titlebar-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.titlebar-close:hover {
+  background: rgba(255, 75, 75, 0.3);
+  color: #ff4b4b;
+}
+
+.titlebar-btn.active {
+  color: var(--color-accent);
+  background: rgba(255, 107, 107, 0.15);
+}
+
+/* ================================================================
+   Main App Area
+   ================================================================ */
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px 24px;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  border-radius: 0 0 12px 12px;
+  gap: 0;
+}
+
+/* ================================================================
+   Progress Ring
+   ================================================================ */
+.ring-container {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 4px 0 0;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+}
+
+.ring-bg {
+  transition: stroke 0.4s ease;
+}
+
+.ring-progress {
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke 0.4s ease;
+}
+
+/* Time Display */
+.time-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.time-minutes,
+.time-seconds {
+  font-size: 52px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-family: "SF Mono", "Cascadia Code", "Consolas", "Microsoft YaHei", monospace;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  transition: color 0.4s ease;
+}
+
+.time-separator {
+  font-size: 42px;
+  font-weight: 300;
+  margin: 0 2px;
+  color: var(--text-secondary);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ================================================================
+   Session Info
+   ================================================================ */
+.session-info {
+  text-align: center;
+  margin: 8px 0 18px;
+}
+
+.session-type {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  transition: color 0.4s ease;
+}
+
+.session-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* ================================================================
+   Buttons
+   ================================================================ */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition);
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Primary Button */
+.btn-primary {
+  width: 100%;
+  padding: 13px 0;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  gap: 8px;
+  box-shadow: var(--shadow-btn);
+  transition: var(--transition), box-shadow 0.4s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 25px var(--color-accent-glow);
+}
+
+.btn-primary.paused {
+  background: #f0a030;
+  box-shadow: 0 4px 15px rgba(240, 160, 48, 0.35);
+}
+
+.btn-primary.paused:hover {
+  box-shadow: 0 6px 25px rgba(240, 160, 48, 0.45);
+}
+
+.btn-icon {
+  font-size: 14px;
+}
+
+.btn-label {
+  font-size: 14px;
+}
+
+/* Secondary Buttons */
+.btn-secondary-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-secondary {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+.btn-secondary svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ================================================================
+   Tomato Tracker
+   ================================================================ */
+.tomato-tracker {
+  margin-top: 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.tomato-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.tomato-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  transition: var(--transition);
+  position: relative;
+}
+
+.dot.filled {
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+  animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+.tomato-count {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ================================================================
+   Scrollbar
+   ================================================================ */
+::-webkit-scrollbar { width: 0; }
+
+/* ================================================================
+   Responsive: small window adjustments
+   ================================================================ */
+@media (max-height: 560px) {
+  .ring-container {
+    width: 190px;
+    height: 190px;
+  }
+  .time-minutes,
+  .time-seconds {
+    font-size: 40px;
+  }
+  .time-separator {
+    font-size: 32px;
+  }
+}
